@@ -1,0 +1,18 @@
+{
+  "name": "mendix-docs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Extrai o modelo de um app Mendix e gera documentação em Markdown",
+  "scripts": {
+    "build": "tsc",
+    "docs": "tsc && node dist/index.js"
+  },
+  "dependencies": {
+    "mendixmodelsdk": "^4.119.0",
+    "mendixplatformsdk": "^5.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0"
+  }
+}
