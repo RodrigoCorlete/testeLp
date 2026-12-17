@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squad IA — monte seu time de IA de produto</title>
+<meta name="description" content="Monte visualmente skills, agentes, personas sintéticas e workflows, e execute tudo no Claude Code com um único comando.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236d5dfc'/%3E%3Cstop offset='1' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ccircle cx='10' cy='16' r='4' fill='white'/%3E%3Ccircle cx='22' cy='10' r='3' fill='white'/%3E%3Ccircle cx='22' cy='22' r='3' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">⇢</span> Squad IA <small>seu time de IA de produto</small></div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Seções"></nav>
+  <div class="topbar-right"><span id="saved">Salvo neste navegador</span></div>
+</header>
+<main>
+  <section class="view" data-view="contexto" id="view-contexto" hidden></section>
+  <section class="view" data-view="library" id="view-library" hidden></section>
+  <section class="view" data-view="workflows" id="view-workflows" hidden></section>
+  <section class="view" data-view="exportar" id="view-exportar" hidden></section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/seed.js"></script>
+<script src="js/exporter.js"></script>
+<script src="js/zip.js"></script>
+<script src="js/store.js"></script>
+<script src="js/canvas.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
