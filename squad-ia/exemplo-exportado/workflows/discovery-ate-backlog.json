@@ -1,0 +1,142 @@
+{
+  "workflow": "discovery-ate-backlog",
+  "name": "Discovery até backlog",
+  "description": "Do problema de retenção a um backlog priorizado: enquadramento, entrevistas com personas sintéticas, síntese, oportunidades e backlog.",
+  "briefing": "Entender por que donos de pequenos negócios param de usar o Caixa Certo nas primeiras semanas e o que fazer para que continuem.",
+  "phases": [
+    {
+      "phase": 1,
+      "steps": [
+        {
+          "step": 1,
+          "title": "Enquadrar o problema",
+          "agent": "estrategista-de-produto",
+          "skills": [
+            ".claude/skills/discovery-de-produto/SKILL.md"
+          ],
+          "personas": [],
+          "perPersona": false,
+          "inputs": [],
+          "outputs": [
+            {
+              "file": "01-enquadramento.md"
+            }
+          ],
+          "task": "Aplique os passos 1 e 2 da skill de discovery ao briefing: enquadre o resultado, separe fatos de suposições e liste as 5 perguntas mais importantes que as entrevistas precisam responder. Inclua um roteiro de entrevista de no máximo 10 perguntas para a pesquisadora."
+        }
+      ]
+    },
+    {
+      "phase": 2,
+      "steps": [
+        {
+          "step": 2,
+          "title": "Entrevistas sintéticas",
+          "agent": "pesquisadora-de-ux",
+          "skills": [
+            ".claude/skills/entrevista-com-usuario/SKILL.md"
+          ],
+          "personas": [
+            "personas/marina.md",
+            "personas/seu-jorge.md",
+            "personas/lucas.md"
+          ],
+          "perPersona": true,
+          "inputs": [
+            "01-enquadramento.md"
+          ],
+          "outputs": [
+            {
+              "file": "02-entrevista--marina.md",
+              "persona": "personas/marina.md"
+            },
+            {
+              "file": "02-entrevista--seu-jorge.md",
+              "persona": "personas/seu-jorge.md"
+            },
+            {
+              "file": "02-entrevista--lucas.md",
+              "persona": "personas/lucas.md"
+            }
+          ],
+          "task": "Use o roteiro do arquivo de enquadramento para entrevistar a persona desta execução. Escreva a entrevista completa e depois o registro pedido pela skill (fatos x opiniões, dores, citações, surpresas)."
+        }
+      ]
+    },
+    {
+      "phase": 3,
+      "steps": [
+        {
+          "step": 3,
+          "title": "Síntese de insights",
+          "agent": "pesquisadora-de-ux",
+          "skills": [
+            ".claude/skills/entrevista-com-usuario/SKILL.md"
+          ],
+          "personas": [],
+          "perPersona": false,
+          "inputs": [
+            "02-entrevista--marina.md",
+            "02-entrevista--seu-jorge.md",
+            "02-entrevista--lucas.md"
+          ],
+          "outputs": [
+            {
+              "file": "03-sintese.md"
+            }
+          ],
+          "task": "Faça a síntese de todas as entrevistas recebidas: padrões por afinidade (com quantas personas citaram cada um), contradições e oportunidades na voz do usuário. Liste o que precisa ser validado com usuários reais."
+        }
+      ]
+    },
+    {
+      "phase": 4,
+      "steps": [
+        {
+          "step": 4,
+          "title": "Oportunidades e hipóteses",
+          "agent": "estrategista-de-produto",
+          "skills": [
+            ".claude/skills/discovery-de-produto/SKILL.md"
+          ],
+          "personas": [],
+          "perPersona": false,
+          "inputs": [
+            "01-enquadramento.md",
+            "03-sintese.md"
+          ],
+          "outputs": [
+            {
+              "file": "04-oportunidades.md"
+            }
+          ],
+          "task": "Aplique os passos 3 a 6 da skill de discovery a partir do enquadramento e da síntese. Escolha no máximo 2 oportunidades e escreva hipóteses com testes baratos."
+        }
+      ]
+    },
+    {
+      "phase": 5,
+      "steps": [
+        {
+          "step": 5,
+          "title": "Backlog priorizado",
+          "agent": "product-owner",
+          "skills": [
+            ".claude/skills/gestao-de-backlog/SKILL.md"
+          ],
+          "personas": [],
+          "perPersona": false,
+          "inputs": [
+            "04-oportunidades.md"
+          ],
+          "outputs": [
+            {
+              "file": "05-backlog.md"
+            }
+          ],
+          "task": "Transforme as oportunidades e hipóteses escolhidas em backlog seguindo a skill. Inclua as histórias dos testes de hipótese nas primeiras posições."
+        }
+      ]
+    }
+  ]
+}
